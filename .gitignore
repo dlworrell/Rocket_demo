@@ -1,0 +1,5 @@
+/build/
+/native/build/
+/native/rocket_cli
+/native/rocket_cli.exe
+*.class
