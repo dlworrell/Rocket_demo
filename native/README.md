@@ -59,6 +59,8 @@ rocket_cli.exe 5
 
 ## iOS / macOS in Xcode
 
+Requires Xcode 15 or later, and a minimum deployment target of iOS 16 or macOS 13. `ContentView.swift` uses `NavigationStack` (iOS 16, macOS 13) and the `#Preview` macro (Xcode 15), so older versions fail to compile.
+
 Inside `apple_demo/RocketDemo/` you have the Swift files and bridge header. The quickest path is:
 
 1. Create a new **App** in Xcode named `RocketDemo` using **SwiftUI**.
@@ -70,7 +72,8 @@ Inside `apple_demo/RocketDemo/` you have the Swift files and bridge header. The 
    - `rocket_buffer.h`
 4. Set the app target's **Objective-C Bridging Header** to:
    - `RocketDemo/RocketBridge.h`
-5. Build and run.
+5. In the app target's **General** settings, set **Minimum Deployments** to iOS 16.0 or later, macOS 13.0 or later, or both.
+6. Build and run.
 
 The app uses a slider so you can change rocket height live.
 
