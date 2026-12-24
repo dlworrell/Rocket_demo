@@ -2,6 +2,50 @@
 
 A small cross-platform demo that draws a static ASCII rocket. The original Java renderer is by Donovan Worrell. The native version separates the pattern renderer from its output adapters: a C command-line tool and a SwiftUI interface.
 
+## Quick start on Capy
+
+The cloud setup builds the C and Java renderers on a fresh checkout and rebuilds them when a restored checkout has moved to a different commit. On every boot it quietly runs the C demo once as a smoke check. No server starts, and no secrets are required.
+
+| Named command | What it does |
+| --- | --- |
+| `demo` | Print the default rocket to the terminal. |
+| `build` | Recompile both renderers after editing the source. |
+| `test` | Check Java/C parity, all 20 CLI sizes, nine invalid inputs, and the C buffer adapter. |
+
+See the [setup guide](docs/capy-setup.md) for troubleshooting and snapshot verification.
+
+## Demo output
+
+Running `./native/rocket_cli 5` prints this frame and exits:
+
+```text
+     /**\
+    //**\\
+   ///**\\\
+  ////**\\\\
+ /////**\\\\\
++=*=*=*=*=*=*+
+|../\..../\..|
+|./\/\../\/\.|
+|/\/\/\/\/\/\|
+|\/\/\/\/\/\/|
+|.\/\/..\/\/.|
+|..\/....\/..|
++=*=*=*=*=*=*+
+|\/\/\/\/\/\/|
+|.\/\/..\/\/.|
+|..\/....\/..|
+|../\..../\..|
+|./\/\../\/\.|
+|/\/\/\/\/\/\|
++=*=*=*=*=*=*+
+     /**\
+    //**\\
+   ///**\\\
+  ////**\\\\
+ /////**\\\\\
+```
+
 ## Build and run
 
 **Java** (JDK):
