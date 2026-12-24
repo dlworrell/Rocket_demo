@@ -4,6 +4,8 @@ A small cross-platform demo that draws a static ASCII rocket. The original Java 
 
 ## Build and run
 
+On a Capy cloud machine, run the named `demo` command to print the rocket. See [Capy setup and demo output](docs/capy-setup.md) for the startup behavior, tests, and expected frame.
+
 **Java** (JDK):
 
 ```sh
