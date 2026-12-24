@@ -3,6 +3,7 @@
 
 CC ?= cc
 CFLAGS ?= -O2 -std=c11 -Wall -Wextra -pedantic
+JAVA ?= java
 JAVAC ?= javac
 PYTHON ?= python3
 
@@ -20,7 +21,7 @@ check: rocket_cli ../tests/rocket_buffer_test.c ../tests/check_rocket.py ../java
 	$(CC) $(CFLAGS) -UNDEBUG -Ic_core c_core/rocket.c c_core/rocket_buffer.c ../tests/rocket_buffer_test.c -o ../build/rocket_buffer_test
 	../build/rocket_buffer_test
 	$(JAVAC) -d ../build/java ../java/src/rocketdemo/RocketDemo.java
-	$(PYTHON) ../tests/check_rocket.py ./rocket_cli ../build/java
+	$(PYTHON) ../tests/check_rocket.py ./rocket_cli ../build/java --java $(JAVA)
 
 clean:
 	rm -f rocket_cli ../build/rocket_buffer_test

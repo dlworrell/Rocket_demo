@@ -45,7 +45,7 @@ if(BUILD_TESTING)
         add_custom_target(rocket_java ALL DEPENDS ${java_classes}/rocketdemo/RocketDemo.class)
         add_test(NAME rocket_parity
             COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/../tests/check_rocket.py
-                $<TARGET_FILE:rocket_cli> ${java_classes})
+                $<TARGET_FILE:rocket_cli> ${java_classes} --java ${Java_JAVA_EXECUTABLE})
     else()
         message(WARNING "Python 3 or a JDK was not found, so the Java and C comparison will not run.")
     endif()
