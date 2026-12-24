@@ -73,15 +73,23 @@ The console programs print one frame; they do not animate a launch. The C CLI an
 
 ## Verification
 
-From the repository root, after building the Java class and C CLI:
+With Python 3 and a JDK, run both tests from the repository root:
 
 ```sh
-python3 tests/check_rocket.py ./native/rocket_cli build/java
-cc -std=c11 -Wall -Wextra -pedantic -I native/c_core \
-  native/c_core/rocket.c native/c_core/rocket_buffer.c \
-  tests/rocket_buffer_test.c -o build/rocket_buffer_test
-./build/rocket_buffer_test
+make -C native check
 ```
+
+Or with CMake:
+
+```sh
+cmake -S native -B native/build
+cmake --build native/build
+ctest --test-dir native/build --output-on-failure
+```
+
+`tests/rocket_buffer_test.c` checks the buffer renderer. `tests/check_rocket.py`
+checks that the C program matches the Java original and refuses bad input.
+CMake leaves out the second test, with a warning, if Python or the JDK is missing.
 
 ## License
 
