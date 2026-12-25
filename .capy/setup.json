@@ -1,0 +1,29 @@
+{
+  "$schema": "https://api.capy.ai/schemas/setup.v1.json",
+  "format_version": 1,
+  "scripts": {
+    "initialize": "set -euo pipefail\nmake -B -C native\nmkdir -p build/java\njavac -d build/java java/src/rocketdemo/RocketDemo.java",
+    "refresh": "set -euo pipefail\nmake -B -C native\nmkdir -p build/java\njavac -d build/java java/src/rocketdemo/RocketDemo.java"
+  },
+  "startup": [
+    {
+      "name": "smoke",
+      "command": "set -euo pipefail\n./native/rocket_cli 5 >/dev/null",
+      "timeout": 5
+    }
+  ],
+  "commands": [
+    {
+      "name": "build",
+      "command": "set -euo pipefail\nmake -B -C native\nmkdir -p build/java\njavac -d build/java java/src/rocketdemo/RocketDemo.java"
+    },
+    {
+      "name": "test",
+      "command": "set -euo pipefail\nmake -C native\nmkdir -p build/java\njavac -d build/java java/src/rocketdemo/RocketDemo.java\npython3 tests/check_rocket.py ./native/rocket_cli build/java\ncc -std=c11 -Wall -Wextra -pedantic -I native/c_core native/c_core/rocket.c native/c_core/rocket_buffer.c tests/rocket_buffer_test.c -o build/rocket_buffer_test\n./build/rocket_buffer_test"
+    },
+    {
+      "name": "demo",
+      "command": "set -euo pipefail\n./native/rocket_cli 5"
+    }
+  ]
+}
