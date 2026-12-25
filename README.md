@@ -2,6 +2,50 @@
 
 A small cross-platform demo that draws a static ASCII rocket. The original Java renderer is by Donovan Worrell. The native version separates the pattern renderer from its output adapters: a C command-line tool and a SwiftUI interface.
 
+## Quick start on Capy
+
+The cloud setup builds the C and Java renderers on a fresh checkout and rebuilds them when a restored checkout has moved to a different commit. On every boot it quietly runs the C demo once as a smoke check. No server starts, and no secrets are required.
+
+| Named command | What it does |
+| --- | --- |
+| `demo` | Print the default rocket to the terminal. |
+| `build` | Recompile both renderers after editing the source. |
+| `test` | Check Java/C parity, all 20 CLI sizes, nine invalid inputs, and the C buffer adapter. |
+
+See the [setup guide](docs/capy-setup.md) for troubleshooting and snapshot verification.
+
+## Demo output
+
+Running `./native/rocket_cli 5` prints this frame and exits:
+
+```text
+     /**\
+    //**\\
+   ///**\\\
+  ////**\\\\
+ /////**\\\\\
++=*=*=*=*=*=*+
+|../\..../\..|
+|./\/\../\/\.|
+|/\/\/\/\/\/\|
+|\/\/\/\/\/\/|
+|.\/\/..\/\/.|
+|..\/....\/..|
++=*=*=*=*=*=*+
+|\/\/\/\/\/\/|
+|.\/\/..\/\/.|
+|..\/....\/..|
+|../\..../\..|
+|./\/\../\/\.|
+|/\/\/\/\/\/\|
++=*=*=*=*=*=*+
+     /**\
+    //**\\
+   ///**\\\
+  ////**\\\\
+ /////**\\\\\
+```
+
 ## Build and run
 
 **Java** (JDK):
@@ -29,15 +73,23 @@ The console programs print one frame; they do not animate a launch. The C CLI an
 
 ## Verification
 
-From the repository root, after building the Java class and C CLI:
+With Python 3 and a JDK, run both tests from the repository root:
 
 ```sh
-python3 tests/check_rocket.py ./native/rocket_cli build/java
-cc -std=c11 -Wall -Wextra -pedantic -I native/c_core \
-  native/c_core/rocket.c native/c_core/rocket_buffer.c \
-  tests/rocket_buffer_test.c -o build/rocket_buffer_test
-./build/rocket_buffer_test
+make -C native check
 ```
+
+Or with CMake:
+
+```sh
+cmake -S native -B native/build
+cmake --build native/build
+ctest --test-dir native/build --output-on-failure
+```
+
+`tests/rocket_buffer_test.c` checks the buffer renderer. `tests/check_rocket.py`
+checks that the C program matches the Java original and refuses bad input.
+CMake leaves out the second test, with a warning, if Python or the JDK is missing.
 
 ## License
 
