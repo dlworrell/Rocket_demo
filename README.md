@@ -23,7 +23,8 @@ make -B -C native
 ./native/rocket_cli 5 | sha256sum
 ```
 
-The output is always the 345-byte frame below, with this SHA-256 digest:
+The output is always the 345-byte frame shown in [Demo output](#demo-output), with this
+SHA-256 digest:
 
 ```text
 2f48cc3a212691c0fb58a3974b7315258fce7f4c7827bbd2236c2a70323ba1ab  -
