@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Donovan Worrell
+# SPDX-License-Identifier: LicenseRef-RocketDemo-NonCommercial-1.0
+
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - dev-daily
+      - fitment
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Renderer, Java comparison and refused input
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the Make build
+        run: make -C native check
+      - name: Test the CMake build
+        run: |
+          cmake -S native -B native/build
+          cmake --build native/build
+          ctest --test-dir native/build --output-on-failure --no-tests=error
+          # CMake drops the Java comparison when a tool is missing. Require it here.
+          ctest --test-dir native/build -N | grep -q rocket_parity
+      - name: Check the digest in the README
+        run: |
+          digest=$(./native/rocket_cli 5 | sha256sum)
+          grep -qxF "$digest" README.md
